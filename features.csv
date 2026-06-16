@@ -1,0 +1,61 @@
+company,feature,score
+Internee.pk,course_library,3
+Internee.pk,certifications,4
+Internee.pk,mentorship,5
+Internee.pk,job_placement,5
+Internee.pk,mobile_app,3
+Internee.pk,offline_access,2
+Internee.pk,live_sessions,4
+Internee.pk,community,4
+Internee.pk,ai_recommendations,3
+Internee.pk,corporate_training,2
+Coursera,course_library,5
+Coursera,certifications,5
+Coursera,mentorship,2
+Coursera,job_placement,3
+Coursera,mobile_app,5
+Coursera,offline_access,4
+Coursera,live_sessions,2
+Coursera,community,3
+Coursera,ai_recommendations,4
+Coursera,corporate_training,5
+Udemy,course_library,5
+Udemy,certifications,3
+Udemy,mentorship,1
+Udemy,job_placement,1
+Udemy,mobile_app,5
+Udemy,offline_access,5
+Udemy,live_sessions,1
+Udemy,community,2
+Udemy,ai_recommendations,4
+Udemy,corporate_training,4
+LinkedIn Learning,course_library,4
+LinkedIn Learning,certifications,4
+LinkedIn Learning,mentorship,1
+LinkedIn Learning,job_placement,5
+LinkedIn Learning,mobile_app,4
+LinkedIn Learning,offline_access,4
+LinkedIn Learning,live_sessions,2
+LinkedIn Learning,community,4
+LinkedIn Learning,ai_recommendations,5
+LinkedIn Learning,corporate_training,5
+Skillshare,course_library,4
+Skillshare,certifications,2
+Skillshare,mentorship,2
+Skillshare,job_placement,1
+Skillshare,mobile_app,4
+Skillshare,offline_access,3
+Skillshare,live_sessions,3
+Skillshare,community,5
+Skillshare,ai_recommendations,3
+Skillshare,corporate_training,2
+edX,course_library,4
+edX,certifications,5
+edX,mentorship,3
+edX,job_placement,2
+edX,mobile_app,3
+edX,offline_access,2
+edX,live_sessions,3
+edX,community,3
+edX,ai_recommendations,3
+edX,corporate_training,4

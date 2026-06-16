@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internee.pk — Competitor Benchmarking Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0A0F1E;
+    --panel:    #131929;
+    --border:   #1E2A3A;
+    --accent:   #00D4FF;
+    --amber:    #FFB800;
+    --green:    #00E676;
+    --red:      #FF4D6D;
+    --text:     #E8EDF5;
+    --muted:    #8892A4;
+    --internee: #00D4FF;
+    --coursera: #0056D2;
+    --udemy:    #A435F0;
+    --linkedin: #0A66C2;
+    --skill:    #00B884;
+    --edx:      #D63B3B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── LAYOUT ── */
+  .layout { display: flex; min-height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 220px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0 20px;
+  }
+
+  .sidebar-logo {
+    padding: 0 20px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .sidebar-logo .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding: 20px 20px 8px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 20px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: rgba(0, 212, 255, 0.05);
+  }
+  .nav-link .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ── MAIN ── */
+  .main { flex: 1; padding: 36px 40px; overflow-x: hidden; }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .page-header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .page-header h1 span { color: var(--accent); }
+  .page-header .meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .badge {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 56px; scroll-margin-top: 20px; }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(0,212,255,0.3); }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.8px; }
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 4px 0 2px;
+    line-height: 1;
+  }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.green  { color: var(--green); }
+  .stat-value.amber  { color: var(--amber); }
+  .stat-sub { font-size: 11px; color: var(--muted); }
+  .stat-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+  .stat-tag.win  { background: rgba(0,230,118,0.12); color: var(--green); }
+  .stat-tag.warn { background: rgba(255,184,0,0.12); color: var(--amber); }
+
+  /* ── CHART PANELS ── */
+  .chart-grid { display: grid; gap: 20px; }
+  .chart-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .chart-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .chart-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .chart-panel h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .chart-panel .chart-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .chart-panel canvas { max-height: 280px; }
+
+  /* ── RADAR HERO ── */
+  .radar-hero {
+    background: linear-gradient(135deg, #0D1829 0%, #131929 60%, #0A1520 100%);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 16px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .radar-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .radar-hero h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .radar-hero canvas { max-height: 340px; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── PRICING TABLE ── */
+  .price-table { width: 100%; border-collapse: collapse; }
+  .price-table th {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .price-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid rgba(30,42,58,0.6);
+    font-size: 13px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-table tr.highlight td { background: rgba(0,212,255,0.04); }
+  .price-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .company-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .company-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+  .pill.green  { background: rgba(0,230,118,0.12); color: var(--green); }
+  .pill.red    { background: rgba(255,77,109,0.12); color: var(--red); }
+  .pill.amber  { background: rgba(255,184,0,0.12); color: var(--amber); }
+  .pill.accent { background: rgba(0,212,255,0.12); color: var(--accent); }
+
+  /* ── INSIGHTS ── */
+  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .insight-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--accent);
+  }
+  .insight-card.warn { border-left-color: var(--amber); }
+  .insight-card.green { border-left-color: var(--green); }
+  .insight-card h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 7px;
+  }
+  .insight-card p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── GAP BAR ── */
+  .gap-list { display: flex; flex-direction: column; gap: 10px; }
+  .gap-item { display: flex; align-items: center; gap: 10px; }
+  .gap-label { width: 160px; font-size: 12px; color: var(--muted); flex-shrink: 0; }
+  .gap-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .gap-bar { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .gap-bar.behind { background: var(--amber); }
+  .gap-bar.ahead  { background: var(--green); }
+  .gap-score { width: 40px; font-size: 11px; font-weight: 600; text-align: right; }
+  .gap-score.behind { color: var(--amber); }
+  .gap-score.ahead  { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Internee.pk</div>
+      <div class="sub">Competitor Intelligence</div>
+    </div>
+    <div class="nav-label">Dashboard</div>
+    <a href="#overview" class="nav-link active"><span class="dot"></span> Overview</a>
+    <a href="#radar" class="nav-link"><span class="dot"></span> Radar Analysis</a>
+    <a href="#pricing" class="nav-link"><span class="dot"></span> Pricing</a>
+    <a href="#features" class="nav-link"><span class="dot"></span> Features</a>
+    <a href="#engagement" class="nav-link"><span class="dot"></span> Engagement</a>
+    <a href="#positioning" class="nav-link"><span class="dot"></span> Positioning</a>
+    <a href="#insights" class="nav-link"><span class="dot"></span> Insights</a>
+    <div class="sidebar-footer">
+      Task 4 / 6 · Internee.pk DS Internship<br>
+      <span style="color:#00D4FF">6 platforms · Q2 2024</span>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <h1>Competitor <span>Benchmarking</span> Dashboard</h1>
+        <div class="meta">EdTech / LMS Platforms · 6 Competitors Analyzed · Data scraped Q2 2024</div>
+      </div>
+      <span class="badge">Task 4 of 6</span>
+    </div>
+
+    <!-- OVERVIEW KPIs -->
+    <section class="section" id="overview">
+      <div class="section-title">Key Metrics — Internee.pk Position</div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Pro Plan Price</div>
+          <div class="stat-value green">$9.99</div>
+          <div class="stat-sub">/ month</div>
+          <span class="stat-tag win">↓ Cheapest in market</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Course Completion Rate</div>
+          <div class="stat-value accent">68%</div>
+          <div class="stat-sub">vs 38% industry avg</div>
+          <span class="stat-tag win">↑ #1 in class</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mentorship Score</div>
+          <div class="stat-value green">5 / 5</div>
+          <div class="stat-sub">Best-in-class</div>
+          <span class="stat-tag win">Unique differentiator</span>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mobile App Score</div>
+          <div class="stat-value amber">3 / 5</div>
+          <div class="stat-sub">vs 4.2 competitor avg</div>
+          <span class="stat-tag warn">↑ Needs investment</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADAR -->
+    <section class="section" id="radar">
+      <div class="section-title">Radar Analysis — Feature Positioning</div>
+      <div class="radar-hero">
+        <h3>All-Dimension Feature Comparison</h3>
+        <div class="chart-sub" style="font-size:11px;color:var(--muted);margin-bottom:16px;">Scores 1–5 across 10 product dimensions</div>
+        <canvas id="radarChart"></canvas>
+        <div class="legend">
+          <div class="legend-item"><span class="legend-dot" style="background:#00D4FF"></span>Internee.pk</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#0056D2"></span>Coursera</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#A435F0"></span>Udemy</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#0A66C2"></span>LinkedIn Learning</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#00B884"></span>Skillshare</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#D63B3B"></span>edX</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="section-title">Pricing Comparison</div>
+      <div class="chart-grid cols-2" style="margin-bottom:20px;">
+        <div class="chart-panel">
+          <h3>Pro Plan Monthly (USD)</h3>
+          <div class="chart-sub">Individual subscriber pricing</div>
+          <canvas id="pricingProChart"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h3>Enterprise Monthly (USD)</h3>
+          <div class="chart-sub">Business / team pricing</div>
+          <canvas id="pricingEnterpriseChart"></canvas>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <h3>Full Pricing Matrix</h3>
+        <div class="chart-sub" style="margin-bottom:16px;">All plans, trial periods, and discount structures</div>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Model</th>
+              <th>Free Tier</th>
+              <th>Pro / mo</th>
+              <th>Enterprise / mo</th>
+              <th>Annual Discount</th>
+              <th>Free Trial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><div class="company-badge"><span class="company-dot" style="background:#00D4FF"></span>Internee.pk</div></td>
+              <td>Freemium</td>
+              <td><span class="pill green">Yes</span></td>
+              <td><strong style="color:#00E676">$9.99</strong></td>
+              <td>$49.99</td>
+              <td>20%</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td><div class="company-badge"><span class="company-dot" style="background:#0056D2"></span>Coursera</div></td>
+              <td>Subscription + Cert</td>
+              <td><span class="pill green">Yes</span></td>
+              <td>$59.00</td>
+              <td>$399.00</td>
+              <td>33%</td>
+              <td>7 days</td>
+            </tr>
+            <tr>
+              <td><div class="company-badge"><span class="company-dot" style="background:#A435F0"></span>Udemy</div></td>
+              <td>Marketplace</td>
+              <td><span class="pill green">Yes</span></td>
+              <td>$16.58</td>
+              <td>$360.00</td>
+              <td>—</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td><div class="company-badge"><span class="company-dot" style="background:#0A66C2"></span>LinkedIn Learning</div></td>
+              <td>B2B Subscription</td>
+              <td><span class="pill red">No</span></td>
+              <td>$39.99</td>
+              <td>$580.00</td>
+              <td>25%</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td><div class="company-badge"><span class="company-dot" style="background:#00B884"></span>Skillshare</div></td>
+              <td>Creator-led Sub</td>
+              <td><span class="pill green">Yes</span></td>
+              <td>$32.00</td>
+              <td>$159.00</td>
+              <td>30%</td>
+              <td>30 days</td>
+            </tr>
+            <tr>
+              <td><div class="company-badge"><span class="company-dot" style="background:#D63B3B"></span>edX</div></td>
+              <td>Audit / Certificate</td>
+              <td><span class="pill green">Yes</span></td>
+              <td>$149.00</td>
+              <td>$499.00</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-title">Feature Analysis</div>
+      <div class="chart-grid cols-2">
+        <div class="chart-panel">
+          <h3>Feature Score Comparison</h3>
+          <div class="chart-sub">Internee.pk vs competitor average</div>
+          <canvas id="featureBarChart"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h3>Gap Analysis — vs Market Average</h3>
+          <div class="chart-sub">Green = ahead · Amber = behind</div>
+          <div class="gap-list" style="margin-top:10px;">
+            <div class="gap-item">
+              <div class="gap-label">Mentorship</div>
+              <div class="gap-bar-wrap"><div class="gap-bar ahead" style="width:100%"></div></div>
+              <div class="gap-score ahead">+3.2</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Job Placement</div>
+              <div class="gap-bar-wrap"><div class="gap-bar ahead" style="width:81%"></div></div>
+              <div class="gap-score ahead">+2.6</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Live Sessions</div>
+              <div class="gap-bar-wrap"><div class="gap-bar ahead" style="width:56%"></div></div>
+              <div class="gap-score ahead">+1.8</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Community</div>
+              <div class="gap-bar-wrap"><div class="gap-bar ahead" style="width:19%"></div></div>
+              <div class="gap-score ahead">+0.6</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Certifications</div>
+              <div class="gap-bar-wrap"><div class="gap-bar ahead" style="width:6%"></div></div>
+              <div class="gap-score" style="color:var(--muted)">±0.2</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">AI Recommendations</div>
+              <div class="gap-bar-wrap"><div class="gap-bar behind" style="width:25%"></div></div>
+              <div class="gap-score behind">-0.8</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Corporate Training</div>
+              <div class="gap-bar-wrap"><div class="gap-bar behind" style="width:62%"></div></div>
+              <div class="gap-score behind">-2.0</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Mobile App</div>
+              <div class="gap-bar-wrap"><div class="gap-bar behind" style="width:38%"></div></div>
+              <div class="gap-score behind">-1.2</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Offline Access</div>
+              <div class="gap-bar-wrap"><div class="gap-bar behind" style="width:50%"></div></div>
+              <div class="gap-score behind">-1.6</div>
+            </div>
+            <div class="gap-item">
+              <div class="gap-label">Course Library</div>
+              <div class="gap-bar-wrap"><div class="gap-bar behind" style="width:44%"></div></div>
+              <div class="gap-score behind">-1.4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENT -->
+    <section class="section" id="engagement">
+      <div class="section-title">Engagement Metrics</div>
+      <div class="chart-grid cols-3">
+        <div class="chart-panel">
+          <h3>Course Completion Rate</h3>
+          <div class="chart-sub">% of enrolled courses completed</div>
+          <canvas id="completionChart"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h3>Platform Avg Rating</h3>
+          <div class="chart-sub">Overall user satisfaction</div>
+          <canvas id="ratingChart"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h3>App Store Rating</h3>
+          <div class="chart-sub">iOS + Android combined</div>
+          <canvas id="appRatingChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- POSITIONING MAP -->
+    <section class="section" id="positioning">
+      <div class="section-title">Market Positioning Map</div>
+      <div class="chart-panel">
+        <h3>Price vs Completion Rate · Bubble size = Monthly Active Users</h3>
+        <div class="chart-sub">Quadrant analysis — ideal position: low price, high completion (top-left)</div>
+        <canvas id="bubbleChart" style="max-height:360px;"></canvas>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="section" id="insights">
+      <div class="section-title">Strategic Recommendations</div>
+      <div class="insight-grid">
+        <div class="insight-card green">
+          <h4>🏆 Leverage Pricing Advantage Aggressively</h4>
+          <p>At $9.99/mo, Internee.pk is 83% cheaper than Coursera and 75% cheaper than LinkedIn Learning. This is a major acquisition lever — marketing should lead with price comparison messaging for price-sensitive student segments.</p>
+        </div>
+        <div class="insight-card green">
+          <h4>📈 Completion Rate is a Moat — Promote It</h4>
+          <p>68% course completion vs 38% industry average is a remarkable differentiator. No competitor comes close. This metric should anchor all B2B pitches — employers care about outcomes, not enrollment numbers.</p>
+        </div>
+        <div class="insight-card warn">
+          <h4>📱 Mobile App Investment Is Overdue</h4>
+          <p>Scoring 3/5 on mobile vs 4.2 competitor average is a retention risk. Udemy and Coursera both offer 5/5 mobile + offline access. For a student-first platform, mobile is the primary access device.</p>
+        </div>
+        <div class="insight-card warn">
+          <h4>🤖 AI Recommendation Gap Is Widening</h4>
+          <p>LinkedIn Learning scores 5/5 on AI-driven course recommendations. Internee.pk scores 3/5. As competitors double down on personalization, a static course catalog will increasingly feel outdated to users.</p>
+        </div>
+        <div class="insight-card">
+          <h4>🎯 Own the "Career Outcomes" Category</h4>
+          <p>Mentorship (5/5) + Job Placement (5/5) is a combination no competitor matches. Build this into a formal "Career Track" product tier — charge premium for outcome-guaranteed paths and capture the outcomes-obsessed segment.</p>
+        </div>
+        <div class="insight-card">
+          <h4>🏢 Corporate Training Is an Untapped Revenue Stream</h4>
+          <p>Scoring 2/5 on corporate training while LinkedIn Learning charges $580/mo for enterprise leaves significant revenue on the table. Even a basic team dashboard + reporting could unlock B2B contracts with local Pakistani enterprises.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const C = {
+  internee: '#00D4FF', coursera: '#0056D2', udemy: '#A435F0',
+  linkedin: '#0A66C2', skill: '#00B884', edx: '#D63B3B',
+  bg: '#0A0F1E', panel: '#131929', border: '#1E2A3A',
+  text: '#E8EDF5', muted: '#8892A4', amber: '#FFB800', green: '#00E676'
+};
+
+const companies = ['Internee.pk','Coursera','Udemy','LinkedIn Learning','Skillshare','edX'];
+const colors = [C.internee,C.coursera,C.udemy,C.linkedin,C.skill,C.edx];
+
+Chart.defaults.color = C.muted;
+Chart.defaults.borderColor = C.border;
+Chart.defaults.font.family = 'Inter';
+
+function darkGrid(axes = {}) {
+  return { grid: { color: C.border }, ticks: { color: C.muted }, ...axes };
+}
+
+// ── RADAR ──
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels: ['Course Library','Certifications','Mentorship','Job Placement','Mobile App','Offline Access','Live Sessions','Community','AI Recs','Corp Training'],
+    datasets: [
+      { label:'Internee.pk',      data:[3,4,5,5,3,2,4,4,3,2], borderColor:C.internee, backgroundColor:'rgba(0,212,255,0.1)', borderWidth:2.5, pointBackgroundColor:C.internee },
+      { label:'Coursera',         data:[5,5,2,3,5,4,2,3,4,5], borderColor:C.coursera, backgroundColor:'rgba(0,86,210,0.06)',  borderWidth:1.5, pointBackgroundColor:C.coursera },
+      { label:'Udemy',            data:[5,3,1,1,5,5,1,2,4,4], borderColor:C.udemy,    backgroundColor:'rgba(164,53,240,0.06)',borderWidth:1.5, pointBackgroundColor:C.udemy },
+      { label:'LinkedIn Learning',data:[4,4,1,5,4,4,2,4,5,5], borderColor:C.linkedin, backgroundColor:'rgba(10,102,194,0.06)',borderWidth:1.5, pointBackgroundColor:C.linkedin },
+      { label:'Skillshare',       data:[4,2,2,1,4,3,3,5,3,2], borderColor:C.skill,    backgroundColor:'rgba(0,184,132,0.06)', borderWidth:1.5, pointBackgroundColor:C.skill },
+      { label:'edX',              data:[4,5,3,2,3,2,3,3,3,4], borderColor:C.edx,      backgroundColor:'rgba(214,59,59,0.06)', borderWidth:1.5, pointBackgroundColor:C.edx },
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    scales: { r: { min:0, max:5, ticks:{stepSize:1,color:C.muted,backdropColor:'transparent'}, grid:{color:C.border}, pointLabels:{color:C.text,font:{size:11}} } },
+    plugins: { legend:{ display:false } }
+  }
+});
+
+// ── PRICING PRO ──
+new Chart(document.getElementById('pricingProChart'), {
+  type: 'bar',
+  data: {
+    labels: companies,
+    datasets: [{ data:[9.99,59,16.58,39.99,32,149], backgroundColor: colors, borderRadius:5 }]
+  },
+  options: {
+    responsive:true, plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`$${ctx.raw}/mo`}}},
+    scales:{ x:darkGrid(), y:{ ...darkGrid(), ticks:{callback:v=>`$${v}`} } }
+  }
+});
+
+// ── PRICING ENTERPRISE ──
+new Chart(document.getElementById('pricingEnterpriseChart'), {
+  type: 'bar',
+  data: {
+    labels: companies,
+    datasets: [{ data:[49.99,399,360,580,159,499], backgroundColor:colors, borderRadius:5 }]
+  },
+  options: {
+    responsive:true, plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`$${ctx.raw}/mo`}}},
+    scales:{ x:darkGrid(), y:{ ...darkGrid(), ticks:{callback:v=>`$${v}`} } }
+  }
+});
+
+// ── FEATURE BAR ──
+const features = ['Course Lib','Certifications','Mentorship','Job Placement','Mobile App','Offline','Live Sessions','Community','AI Recs','Corp Training'];
+const interneeScores = [3,4,5,5,3,2,4,4,3,2];
+const avgScores      = [4.17,3.83,1.83,2.33,4.17,3.67,2.33,3.5,3.67,3.67];
+new Chart(document.getElementById('featureBarChart'), {
+  type:'bar',
+  data:{
+    labels:features,
+    datasets:[
+      {label:'Internee.pk', data:interneeScores, backgroundColor:C.internee+'CC', borderRadius:3},
+      {label:'Mkt Avg',     data:avgScores,      backgroundColor:C.muted+'55',    borderRadius:3},
+    ]
+  },
+  options:{
+    indexAxis:'y', responsive:true,
+    plugins:{legend:{labels:{color:C.muted,boxWidth:10,font:{size:11}}}},
+    scales:{x:{...darkGrid(),min:0,max:5},y:darkGrid()}
+  }
+});
+
+// ── COMPLETION ──
+new Chart(document.getElementById('completionChart'),{
+  type:'bar',
+  data:{labels:companies,datasets:[{data:[68,42,28,38,45,35],backgroundColor:colors,borderRadius:4}]},
+  options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.raw}%`}}},
+    scales:{x:darkGrid(),y:{...darkGrid(),ticks:{callback:v=>`${v}%`},min:20}}}
+});
+
+// ── RATING ──
+new Chart(document.getElementById('ratingChart'),{
+  type:'bar',
+  data:{labels:companies,datasets:[{data:[4.3,4.6,4.4,4.4,4.2,4.5],backgroundColor:colors,borderRadius:4}]},
+  options:{responsive:true,plugins:{legend:{display:false}},
+    scales:{x:darkGrid(),y:{...darkGrid(),min:4,max:5}}}
+});
+
+// ── APP RATING ──
+new Chart(document.getElementById('appRatingChart'),{
+  type:'bar',
+  data:{labels:companies,datasets:[{data:[4.1,4.7,4.5,4.4,4.3,4.2],backgroundColor:colors,borderRadius:4}]},
+  options:{responsive:true,plugins:{legend:{display:false}},
+    scales:{x:darkGrid(),y:{...darkGrid(),min:3.8,max:5}}}
+});
+
+// ── BUBBLE / POSITIONING ──
+new Chart(document.getElementById('bubbleChart'),{
+  type:'bubble',
+  data:{
+    datasets:[
+      {label:'Internee.pk',     data:[{x:9.99,  y:68, r:12}], backgroundColor:C.internee+'CC'},
+      {label:'Coursera',        data:[{x:59,    y:42, r:28}], backgroundColor:C.coursera+'CC'},
+      {label:'Udemy',           data:[{x:16.58, y:28, r:35}], backgroundColor:C.udemy+'CC'},
+      {label:'LinkedIn Learning',data:[{x:39.99,y:38, r:22}], backgroundColor:C.linkedin+'CC'},
+      {label:'Skillshare',      data:[{x:32,    y:45, r:18}], backgroundColor:C.skill+'CC'},
+      {label:'edX',             data:[{x:149,   y:35, r:20}], backgroundColor:C.edx+'CC'},
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{labels:{color:C.muted,boxWidth:10,font:{size:11}}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: $${ctx.raw.x}/mo · ${ctx.raw.y}% completion`}}
+    },
+    scales:{
+      x:{...darkGrid(),title:{display:true,text:'Pro Plan Price (USD/mo)',color:C.muted},min:-5,max:165},
+      y:{...darkGrid(),title:{display:true,text:'Course Completion Rate (%)',color:C.muted},min:20,max:80}
+    }
+  }
+});
+
+// Nav highlight on scroll
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{threshold:0.3});
+sections.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

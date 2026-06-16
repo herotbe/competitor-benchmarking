@@ -1,0 +1,7 @@
+company,model,target,free_tier,pro_monthly_usd,enterprise_monthly_usd,annual_discount_pct,free_trial_days
+Internee.pk,Freemium,Students / Interns,True,9.99,49.99,20,30
+Coursera,Subscription + Certificates,Professionals / Students,True,59.0,399.0,33,7
+Udemy,Marketplace (Pay-per-course),Self-learners / Professionals,True,16.58,360.0,0,30
+LinkedIn Learning,Subscription (B2B),Professionals / Enterprises,False,39.99,580.0,25,30
+Skillshare,Subscription (Creator-led),Creatives / Hobbyists,True,32.0,159.0,30,30
+edX,Audit / Certificate,University Students / Professionals,True,149.0,499.0,0,0

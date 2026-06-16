@@ -1,0 +1,254 @@
+{
+  "Internee.pk": {
+    "color": "#00D4FF",
+    "founded": 2021,
+    "model": "Freemium",
+    "hq": "Pakistan",
+    "target": "Students / Interns",
+    "pricing": {
+      "free_tier": true,
+      "basic_monthly": 0,
+      "pro_monthly": 9.99,
+      "enterprise_monthly": 49.99,
+      "annual_discount_pct": 20,
+      "free_trial_days": 30
+    },
+    "features": {
+      "course_library": 3,
+      "certifications": 4,
+      "mentorship": 5,
+      "job_placement": 5,
+      "mobile_app": 3,
+      "offline_access": 2,
+      "live_sessions": 4,
+      "community": 4,
+      "ai_recommendations": 3,
+      "corporate_training": 2
+    },
+    "engagement": {
+      "monthly_active_users_k": 45,
+      "avg_course_completion_pct": 68,
+      "avg_rating": 4.3,
+      "review_count_k": 8,
+      "social_followers_k": 92,
+      "app_store_rating": 4.1
+    },
+    "content": {
+      "total_courses": 320,
+      "instructors": 85,
+      "languages": 3,
+      "categories": 12,
+      "new_courses_monthly": 25
+    }
+  },
+  "Coursera": {
+    "color": "#0056D2",
+    "founded": 2012,
+    "model": "Subscription + Certificates",
+    "hq": "USA",
+    "target": "Professionals / Students",
+    "pricing": {
+      "free_tier": true,
+      "basic_monthly": 0,
+      "pro_monthly": 59,
+      "enterprise_monthly": 399,
+      "annual_discount_pct": 33,
+      "free_trial_days": 7
+    },
+    "features": {
+      "course_library": 5,
+      "certifications": 5,
+      "mentorship": 2,
+      "job_placement": 3,
+      "mobile_app": 5,
+      "offline_access": 4,
+      "live_sessions": 2,
+      "community": 3,
+      "ai_recommendations": 4,
+      "corporate_training": 5
+    },
+    "engagement": {
+      "monthly_active_users_k": 9800,
+      "avg_course_completion_pct": 42,
+      "avg_rating": 4.6,
+      "review_count_k": 2800,
+      "social_followers_k": 8400,
+      "app_store_rating": 4.7
+    },
+    "content": {
+      "total_courses": 7000,
+      "instructors": 950,
+      "languages": 29,
+      "categories": 45,
+      "new_courses_monthly": 180
+    }
+  },
+  "Udemy": {
+    "color": "#A435F0",
+    "founded": 2010,
+    "model": "Marketplace (Pay-per-course)",
+    "hq": "USA",
+    "target": "Self-learners / Professionals",
+    "pricing": {
+      "free_tier": true,
+      "basic_monthly": 0,
+      "pro_monthly": 16.58,
+      "enterprise_monthly": 360,
+      "annual_discount_pct": 0,
+      "free_trial_days": 30
+    },
+    "features": {
+      "course_library": 5,
+      "certifications": 3,
+      "mentorship": 1,
+      "job_placement": 1,
+      "mobile_app": 5,
+      "offline_access": 5,
+      "live_sessions": 1,
+      "community": 2,
+      "ai_recommendations": 4,
+      "corporate_training": 4
+    },
+    "engagement": {
+      "monthly_active_users_k": 15000,
+      "avg_course_completion_pct": 28,
+      "avg_rating": 4.4,
+      "review_count_k": 8900,
+      "social_followers_k": 5200,
+      "app_store_rating": 4.5
+    },
+    "content": {
+      "total_courses": 210000,
+      "instructors": 73000,
+      "languages": 75,
+      "categories": 213,
+      "new_courses_monthly": 2200
+    }
+  },
+  "LinkedIn Learning": {
+    "color": "#0A66C2",
+    "founded": 2015,
+    "model": "Subscription (B2B)",
+    "hq": "USA",
+    "target": "Professionals / Enterprises",
+    "pricing": {
+      "free_tier": false,
+      "basic_monthly": 0,
+      "pro_monthly": 39.99,
+      "enterprise_monthly": 580,
+      "annual_discount_pct": 25,
+      "free_trial_days": 30
+    },
+    "features": {
+      "course_library": 4,
+      "certifications": 4,
+      "mentorship": 1,
+      "job_placement": 5,
+      "mobile_app": 4,
+      "offline_access": 4,
+      "live_sessions": 2,
+      "community": 4,
+      "ai_recommendations": 5,
+      "corporate_training": 5
+    },
+    "engagement": {
+      "monthly_active_users_k": 4200,
+      "avg_course_completion_pct": 38,
+      "avg_rating": 4.4,
+      "review_count_k": 420,
+      "social_followers_k": 12000,
+      "app_store_rating": 4.4
+    },
+    "content": {
+      "total_courses": 21000,
+      "instructors": 1400,
+      "languages": 14,
+      "categories": 60,
+      "new_courses_monthly": 300
+    }
+  },
+  "Skillshare": {
+    "color": "#00B884",
+    "founded": 2010,
+    "model": "Subscription (Creator-led)",
+    "hq": "USA",
+    "target": "Creatives / Hobbyists",
+    "pricing": {
+      "free_tier": true,
+      "basic_monthly": 0,
+      "pro_monthly": 32,
+      "enterprise_monthly": 159,
+      "annual_discount_pct": 30,
+      "free_trial_days": 30
+    },
+    "features": {
+      "course_library": 4,
+      "certifications": 2,
+      "mentorship": 2,
+      "job_placement": 1,
+      "mobile_app": 4,
+      "offline_access": 3,
+      "live_sessions": 3,
+      "community": 5,
+      "ai_recommendations": 3,
+      "corporate_training": 2
+    },
+    "engagement": {
+      "monthly_active_users_k": 2100,
+      "avg_course_completion_pct": 45,
+      "avg_rating": 4.2,
+      "review_count_k": 310,
+      "social_followers_k": 2800,
+      "app_store_rating": 4.3
+    },
+    "content": {
+      "total_courses": 35000,
+      "instructors": 12000,
+      "languages": 8,
+      "categories": 28,
+      "new_courses_monthly": 500
+    }
+  },
+  "edX": {
+    "color": "#D63B3B",
+    "founded": 2012,
+    "model": "Audit / Certificate",
+    "hq": "USA",
+    "target": "University Students / Professionals",
+    "pricing": {
+      "free_tier": true,
+      "basic_monthly": 0,
+      "pro_monthly": 149,
+      "enterprise_monthly": 499,
+      "annual_discount_pct": 0,
+      "free_trial_days": 0
+    },
+    "features": {
+      "course_library": 4,
+      "certifications": 5,
+      "mentorship": 3,
+      "job_placement": 2,
+      "mobile_app": 3,
+      "offline_access": 2,
+      "live_sessions": 3,
+      "community": 3,
+      "ai_recommendations": 3,
+      "corporate_training": 4
+    },
+    "engagement": {
+      "monthly_active_users_k": 3900,
+      "avg_course_completion_pct": 35,
+      "avg_rating": 4.5,
+      "review_count_k": 680,
+      "social_followers_k": 3100,
+      "app_store_rating": 4.2
+    },
+    "content": {
+      "total_courses": 4000,
+      "instructors": 3500,
+      "languages": 18,
+      "categories": 35,
+      "new_courses_monthly": 90
+    }
+  }
+}
